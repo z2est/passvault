@@ -1,0 +1,16 @@
+# 테스트 코드에서는 unwrap과 expect를 허용합니다.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+
+# 표준 라이브러리 소켓은 passvault-sync의 통로 모듈에서만 씁니다.
+# 그 모듈에만 #[allow(clippy::disallowed_types, clippy::disallowed_methods)]를 둡니다.
+disallowed-types = [
+    { path = "std::net::TcpStream", reason = "네트워크는 passvault-sync만 씁니다" },
+    { path = "std::net::TcpListener", reason = "네트워크는 passvault-sync만 씁니다" },
+    { path = "std::net::UdpSocket", reason = "네트워크는 passvault-sync만 씁니다" },
+]
+disallowed-methods = [
+    { path = "std::net::ToSocketAddrs::to_socket_addrs", reason = "DNS 조회는 passvault-sync만 씁니다" },
+    # curl 같은 외부 프로그램으로 네트워크에 닿는 길을 막습니다. 필요한 모듈에만 허용합니다.
+    { path = "std::process::Command::new", reason = "외부 프로그램을 실행하지 않습니다" },
+]

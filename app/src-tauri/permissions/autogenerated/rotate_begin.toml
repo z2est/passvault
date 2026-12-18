@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rotate-begin"
+description = "Enables the rotate_begin command without any pre-configured scope."
+commands.allow = ["rotate_begin"]
+
+[[permission]]
+identifier = "deny-rotate-begin"
+description = "Denies the rotate_begin command without any pre-configured scope."
+commands.deny = ["rotate_begin"]

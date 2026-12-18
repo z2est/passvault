@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-confirm-get"
+description = "Enables the ext_confirm_get command without any pre-configured scope."
+commands.allow = ["ext_confirm_get"]
+
+[[permission]]
+identifier = "deny-ext-confirm-get"
+description = "Denies the ext_confirm_get command without any pre-configured scope."
+commands.deny = ["ext_confirm_get"]

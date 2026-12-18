@@ -1,0 +1,15 @@
+[package]
+name = "passvault-sync"
+description = "기기 탐색, 페어링, Noise 채널, 프로토콜 버전 협상"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+passvault-core.workspace = true
+passvault-crdt.workspace = true
+
+[lints]
+workspace = true

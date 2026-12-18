@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-restore-remnants"
+description = "Enables the restore_remnants command without any pre-configured scope."
+commands.allow = ["restore_remnants"]
+
+[[permission]]
+identifier = "deny-restore-remnants"
+description = "Denies the restore_remnants command without any pre-configured scope."
+commands.deny = ["restore_remnants"]

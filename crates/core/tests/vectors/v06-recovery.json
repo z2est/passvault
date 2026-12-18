@@ -1,0 +1,107 @@
+{
+  "vector": "V6",
+  "spec": "\uc5d4\ud2b8\ub85c\ud53c 0\uc758 24\ub2e8\uc5b4\ub294 BIP39 \ud45c\uc900 \ubca1\ud130\uc785\ub2c8\ub2e4. pad_to\ub294 input \ub4a4\uc5d0 \uacf5\ubc31\uc744 \ubd99\uc5ec \uadf8 \ubc14\uc774\ud2b8 \uae38\uc774\ub85c \ub9cc\ub4e0 \uc785\ub825\uc785\ub2c8\ub2e4.",
+  "entropy_words": [
+    {
+      "entropy": "0000000000000000000000000000000000000000000000000000000000000000",
+      "words": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art"
+    },
+    {
+      "entropy": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
+      "words": "legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth title"
+    },
+    {
+      "entropy": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "words": "zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo vote"
+    }
+  ],
+  "accept": [
+    {
+      "name": "\ud45c\uc900",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+      "entropy": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "\ub300\ubb38\uc790",
+      "input": "ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ABANDON ART",
+      "entropy": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "\uc11e\uc778 \ub300\uc18c\ubb38\uc790\uc640 \uc5ec\ubd84 \uacf5\ubc31",
+      "input": "  Abandon\tabandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon  abandon \n ArT  ",
+      "entropy": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "\uc804\uac01 \uacf5\ubc31(U+3000) \uad6c\ubd84",
+      "input": "abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000abandon\u3000art",
+      "entropy": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "1024\ubc14\uc774\ud2b8",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+      "pad_to": 1024,
+      "entropy": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "7f",
+      "input": "legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth title",
+      "entropy": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+    }
+  ],
+  "reject": [
+    {
+      "name": "\uccb4\ud06c\uc12c \ud2c0\ub9bc",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon",
+      "error": "invalid"
+    },
+    {
+      "name": "23\ub2e8\uc5b4",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+      "error": "invalid"
+    },
+    {
+      "name": "25\ub2e8\uc5b4",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+      "error": "invalid"
+    },
+    {
+      "name": "12\ub2e8\uc5b4(BIP39\ub85c\ub294 \uc62c\ubc14\ub984)",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      "error": "invalid"
+    },
+    {
+      "name": "\ubaa9\ub85d \ubc16 \ub2e8\uc5b4",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon zzzz",
+      "error": "invalid"
+    },
+    {
+      "name": "\ucd95\uc57d(\uc55e 4\uae00\uc790)",
+      "input": "aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban aban art",
+      "error": "invalid"
+    },
+    {
+      "name": "\uc804\uac01 \uae00\uc790 \ub2e8\uc5b4",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon \uff41\uff52\uff54",
+      "error": "invalid"
+    },
+    {
+      "name": "\ube48 \uc785\ub825",
+      "input": "",
+      "error": "invalid"
+    },
+    {
+      "name": "1025\ubc14\uc774\ud2b8",
+      "input": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+      "pad_to": 1025,
+      "error": "limit"
+    }
+  ],
+  "kek": {
+    "entropy": "0000000000000000000000000000000000000000000000000000000000000000",
+    "recovery_salt": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+    "vault_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "epoch": 1,
+    "key_id": "909192939495969798999a9b9c9d9e9f",
+    "kek": "f8f2fb142c5156ca3189bdd1cd7c42430a568ec4a6bb653159a57961e7cb9de6"
+  }
+}

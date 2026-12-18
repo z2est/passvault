@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-backup-export-confirm"
+description = "Enables the backup_export_confirm command without any pre-configured scope."
+commands.allow = ["backup_export_confirm"]
+
+[[permission]]
+identifier = "deny-backup-export-confirm"
+description = "Denies the backup_export_confirm command without any pre-configured scope."
+commands.deny = ["backup_export_confirm"]

@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 4610bd3fdac0955e4b082d020082e04e99857b99ec816961bd6af20b139eab18 # shrinks to (n, ops) = (3, [SetText { r: 1, e: 10, field: 0, value: 0 }, Delete { r: 0, e: 10 }, Sync { a: 2, b: 0, both: true }, Create { r: 0, e: 10, kind: 2 }, Create { r: 0, e: 0, kind: 0 }])
+cc d68ae958870548e5231838e5bdc3ab54c195aed52be31213c2040ed7daf02daf # shrinks to (n, ops) = (3, [AddTag { r: 1, e: 9, tag: 0 }, Create { r: 0, e: 0, kind: 0 }, Create { r: 0, e: 0, kind: 0 }, Create { r: 0, e: 0, kind: 0 }, Create { r: 0, e: 0, kind: 0 }])

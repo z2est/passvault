@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-vault-unpick-file"
+description = "Enables the vault_unpick_file command without any pre-configured scope."
+commands.allow = ["vault_unpick_file"]
+
+[[permission]]
+identifier = "deny-vault-unpick-file"
+description = "Denies the vault_unpick_file command without any pre-configured scope."
+commands.deny = ["vault_unpick_file"]

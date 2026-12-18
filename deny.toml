@@ -1,0 +1,138 @@
+# cargo-deny 설정. `cargo deny check`로 확인합니다.
+
+[graph]
+# 배포 대상(Windows, iOS, Android)과 Rust 검사를 돌리는 Linux에서 의존성을 봅니다.
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-apple-ios",
+    "aarch64-linux-android",
+]
+
+[advisories]
+# 취약점(vulnerability)은 항상 막습니다. 유지 중단·건전성 경고도 막습니다.
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+
+[licenses]
+# 허용 라이선스만 씁니다. 목록 밖 라이선스는 막습니다.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "0BSD",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "Unlicense",
+    # 파일 단위 약한 카피레프트. 고치지 않고 링크만 합니다(cssparser, selectors 등 Tauri 내부).
+    "MPL-2.0",
+]
+confidence-threshold = 0.93
+unused-allowed-license = "allow"
+
+[licenses.private]
+# 워크스페이스 크레이트(publish = false)는 라이선스 검사에서 뺍니다.
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+# 네트워크 크레이트는 passvault-sync와 Tauri 내부에서만 씁니다.
+# 이름 목록은 완전할 수 없습니다. 새 크레이트는 승인 대상이라는 규칙이 주된 통제이고,
+# 이 목록과 clippy.toml의 std::net 금지는 실수를 잡는 보조 장치입니다.
+# wrappers에 적힌 크레이트만 직접 의존할 수 있습니다. 2026-12 `cargo tree` 기준으로
+# Tauri는 모바일(iOS, Android)에서만 reqwest와 그 아래 hyper, tokio(net)를 끌어옵니다.
+deny = [
+    # 워크스페이스 의존 방향: types ← core ← sync, types ← crdt ← sync,
+    # 앱은 모두를, host는 아무것도 쓰지 않습니다. passvault-crdt는 core에 어떤 종류로도 의존하지 않습니다.
+    # passvault-crdt-scenarios는 core·crdt를 함께 쓰는 시나리오 테스트 전용 크레이트이고 모두 dev 의존입니다.
+    # wrappers는 의존 종류를 가리지 않으므로 두 조건은 scripts/check.sh가 봅니다.
+    { crate = "passvault-types", wrappers = ["passvault-core", "passvault-crdt", "passvault-sync", "passvault-app", "passvault-crdt-scenarios"], reason = "의존 방향" },
+    { crate = "passvault-core", wrappers = ["passvault-sync", "passvault-app", "passvault-crdt-scenarios"], reason = "의존 방향" },
+    { crate = "passvault-crdt", wrappers = ["passvault-sync", "passvault-app", "passvault-crdt-scenarios"], reason = "의존 방향" },
+    { crate = "passvault-sync", wrappers = ["passvault-app"], reason = "의존 방향" },
+    { crate = "passvault-host", wrappers = ["passvault-app"], reason = "의존 방향" },
+    # Tauri는 앱 크레이트만 씁니다. 공식 플러그인을 넣으면 그 플러그인을 wrapper에 더합니다.
+    { crate = "tauri", wrappers = ["passvault-app"], reason = "Tauri는 앱 크레이트만" },
+    { crate = "tauri-runtime-wry", wrappers = ["tauri"], reason = "Tauri 내부만" },
+    { crate = "wry", wrappers = ["tauri-runtime-wry"], reason = "Tauri 내부만" },
+    { crate = "openssl", reason = "OpenSSL을 쓰지 않습니다" },
+    { crate = "openssl-sys", reason = "OpenSSL을 쓰지 않습니다" },
+    { crate = "native-tls", reason = "TLS를 쓰지 않습니다" },
+    { crate = "ureq", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "curl", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "isahc", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "reqwest", wrappers = ["tauri", "passvault-sync"], reason = "네트워크는 sync와 Tauri 내부만" },
+    { crate = "hyper", wrappers = ["reqwest", "hyper-util", "passvault-sync"], reason = "네트워크는 sync와 Tauri 내부만" },
+    { crate = "hyper-util", wrappers = ["reqwest", "passvault-sync"], reason = "네트워크는 sync와 Tauri 내부만" },
+    { crate = "h2", wrappers = ["passvault-sync"], reason = "네트워크는 sync만" },
+    { crate = "tower", wrappers = ["reqwest", "tower-http"], reason = "Tauri 내부(reqwest)만" },
+    { crate = "tower-http", wrappers = ["reqwest"], reason = "Tauri 내부(reqwest)만" },
+    { crate = "tokio", wrappers = ["tauri", "reqwest", "hyper", "hyper-util", "tokio-util", "tower", "passvault-sync"], reason = "비동기 런타임과 소켓은 sync와 Tauri 내부만" },
+    { crate = "tokio-util", wrappers = ["reqwest", "passvault-sync"], reason = "네트워크는 sync와 Tauri 내부만" },
+    { crate = "mio", wrappers = ["tokio"], reason = "소켓은 tokio를 거쳐서만" },
+    { crate = "socket2", wrappers = ["tokio", "hyper-util", "passvault-sync"], reason = "소켓은 sync와 Tauri 내부만" },
+    { crate = "rustls", wrappers = ["passvault-sync"], reason = "TLS는 sync에서만(필요할 때 승인)" },
+    { crate = "snow", wrappers = ["passvault-sync"], reason = "Noise 채널은 sync만" },
+    { crate = "mdns-sd", wrappers = ["passvault-sync"], reason = "기기 탐색은 sync만" },
+    # 위 목록 밖의 비동기 런타임·네트워크·원격 보고 크레이트. 필요하면 승인 후 sync wrapper로 옮깁니다.
+    { crate = "async-std", reason = "네트워크 런타임을 쓰지 않습니다" },
+    { crate = "smol", reason = "네트워크 런타임을 쓰지 않습니다" },
+    { crate = "async-net", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "async-io", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "tungstenite", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "tokio-tungstenite", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "async-tungstenite", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "quinn", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "quinn-proto", reason = "네트워크를 쓰지 않습니다" },
+    { crate = "hickory-resolver", reason = "DNS 조회를 쓰지 않습니다" },
+    { crate = "hickory-proto", reason = "DNS 조회를 쓰지 않습니다" },
+    { crate = "hickory-client", reason = "DNS 조회를 쓰지 않습니다" },
+    { crate = "trust-dns-resolver", reason = "DNS 조회를 쓰지 않습니다" },
+    { crate = "attohttpc", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "minreq", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "surf", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "awc", reason = "HTTP 클라이언트를 쓰지 않습니다" },
+    { crate = "actix-web", reason = "HTTP 서버를 쓰지 않습니다" },
+    { crate = "axum", reason = "HTTP 서버를 쓰지 않습니다" },
+    { crate = "warp", reason = "HTTP 서버를 쓰지 않습니다" },
+    { crate = "tiny_http", reason = "HTTP 서버를 쓰지 않습니다" },
+    { crate = "sentry", reason = "원격 오류 보고를 넣지 않습니다" },
+    { crate = "opentelemetry", reason = "원격 계측을 넣지 않습니다" },
+    { crate = "self_update", reason = "자동 업데이트를 넣지 않습니다" },
+]
+
+# windows·windows-sys의 네트워크 API를 막습니다. WinSock은 sync의 tokio 소켓 경로(mio, socket2)가
+# Windows에서 써야 해서 막지 않고, 그 경로는 위 wrappers로 제한합니다. objc2-foundation의 NSURLSession 계열은
+# wry가 켜서 막지 못합니다. 두 목록의 차이: windows-sys에는 WinRT(Networking, Web)와 BITS가 없습니다.
+features = [
+    { crate = "windows", deny = [
+        "Win32_Networking_WinHttp", "Win32_Networking_WinInet", "Win32_Networking_HttpServer",
+        "Win32_Networking_WebSocket", "Win32_Networking_WindowsWebServices",
+        "Win32_Networking_BackgroundIntelligentTransferService", "Win32_Networking_Ldap",
+        "Win32_Web", "Networking", "Web",
+    ] },
+    # windows-sys 0.45에는 Win32_Web이 없어 unknown-feature 경고가 납니다.
+    { crate = "windows-sys", deny = [
+        "Win32_Networking_WinHttp", "Win32_Networking_WinInet", "Win32_Networking_HttpServer",
+        "Win32_Networking_WebSocket", "Win32_Networking_WindowsWebServices",
+        "Win32_Networking_Ldap",
+        "Win32_Web",
+    ] },
+]
+
+[sources]
+# crates.io 밖의 레지스트리와 git 의존성을 막습니다.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

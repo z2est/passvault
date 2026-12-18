@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rotate-check-word"
+description = "Enables the rotate_check_word command without any pre-configured scope."
+commands.allow = ["rotate_check_word"]
+
+[[permission]]
+identifier = "deny-rotate-check-word"
+description = "Denies the rotate_check_word command without any pre-configured scope."
+commands.deny = ["rotate_check_word"]

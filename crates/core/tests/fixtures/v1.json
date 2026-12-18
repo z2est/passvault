@@ -1,0 +1,10 @@
+{
+  "fixture": "v1.passvault",
+  "spec": "포맷 버전 1. V7(두 wrap), V8 첫 사례(헤더), V9(본문)를 이은 파일이고 공백 없는 JSON입니다.",
+  "password": "test-secret-0001",
+  "recovery_phrase": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art",
+  "app_version": "1.0.0",
+  "body": "{\"min_app_version\":\"1.0.0\"}",
+  "body_nonce": "131313131313131313131313131313131313131313131313",
+  "vault_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+}

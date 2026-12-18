@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PassVault",
+  "version": "0.1.0",
+  "description": "PassVault",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA09tw7QtjTwrNuZdsT/ycsgfEFz6RpNdLlOCFhJEzr17yRj2a2cKqwO8hnx9AGif9n/zr/g9uYAoqH4wncPo97G76HTWBfD3F3xLqpnmeJSS2lDitFSXOmhOgz1bg+IA7jjK+wwwuJoXgGuYwjQlwHFXe8zEBFHV0/HzaLXcP2imBP00nKwe2fMuANBoiFwqQchgBa6srC/6/B4OF/d5Y0rySDd8NN2SPCRdSR6EeolnFLPjZLTnSLxvA+jXrSKMCTZIoeYAkBrmKXwnPoZ32bW1zPSZyE2B61HeaZ0QprWEMxoawnVUEWu3XWBcXhiMne4xba6KK7O4Re03gQYsw1wIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": ["nativeMessaging", "activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PassVault",
+    "default_icon": { "16": "icons/app-icon.png", "32": "icons/app-icon.png" }
+  },
+  "icons": { "16": "icons/app-icon.png", "48": "icons/app-icon.png", "128": "icons/app-icon.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "externally_connectable": { "ids": [], "matches": [] }
+}

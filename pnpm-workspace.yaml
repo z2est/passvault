@@ -1,0 +1,20 @@
+packages:
+  - ui
+  - app
+  - extension
+
+# 여러 패키지가 함께 쓰는 버전은 여기에만 적습니다.
+catalog:
+  '@sveltejs/vite-plugin-svelte': 7.3.2
+  svelte: 5.60.0
+  svelte-check: 4.7.9
+  typescript: 6.0.3
+  vite: 8.4.1
+
+# 공급망 설정. 명령 인자 없이 pnpm install·add를 실행해도 적용됩니다.
+# 의존성 설치 스크립트를 실행하지 않습니다.
+ignoreScripts: true
+# 승인되지 않은 의존성 빌드 스크립트가 있으면 설치를 실패시킵니다.
+strictDepBuilds: true
+# 공개 후 7일(분 단위)이 지나지 않은 버전은 고르지 않습니다.
+minimumReleaseAge: 10080

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-restore-verify"
+description = "Enables the restore_verify command without any pre-configured scope."
+commands.allow = ["restore_verify"]
+
+[[permission]]
+identifier = "deny-restore-verify"
+description = "Denies the restore_verify command without any pre-configured scope."
+commands.deny = ["restore_verify"]

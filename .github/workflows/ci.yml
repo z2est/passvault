@@ -1,0 +1,60 @@
+# 푸시와 풀 리퀘스트마다 scripts/check.sh --ci를 돌립니다. 검사 내용은 check.sh 한 곳에만 둡니다.
+# --ci는 확장 끝에서 끝까지 테스트, cargo audit, Playwright 시각 테스트를 건너뜁니다. 그 단계는 로컬에서
+# scripts/check.sh로 돌립니다.
+#
+# 러너는 macOS(Apple Silicon) 하나입니다. 앱은 지금 macOS 판만 있고, 앱 크레이트의 macOS 코드(키체인, 확장 통로,
+# 프로세스 보호)를 실제로 빌드하고 clippy로 보려면 같은 OS가 필요합니다. Linux에서는 그 코드가 빠지고 Tauri용
+# WebKitGTK 패키지를 따로 깔아야 합니다.
+#
+# 서드파티 액션은 커밋 SHA로 고정합니다. 주석의 판은 그 SHA의 태그입니다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: check.sh --ci
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rust-toolchain.toml의 판과 구성 요소(rustfmt, clippy)를 설치합니다.
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install
+          rustc --version
+          cargo --version
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-deny@0.22.3
+
+      # package.json의 packageManager 판(pnpm)을 설치하고 pnpm 저장소를 캐시합니다.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: scripts/check.sh --ci
+        run: scripts/check.sh --ci

@@ -1,0 +1,37 @@
+{
+  "vector": "V3",
+  "spec": "K_purpose = HKDF(salt = vault_id, ikm = vault_key, info, 32), 용도 8개 × 키 세대 2개",
+  "vault_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "cases": [
+    {
+      "vault_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "key_id": "909192939495969798999a9b9c9d9e9f",
+      "keys": {
+        "body": "538a0a1a8c8a001e1fdb33f75ac21e2e10a2d9f4f4695644e51b647548b66d28",
+        "field": "22ba65f37b50d5a9032576d7c0fb613566c9e6afbc2b22320c5aaac928ea087b",
+        "blob": "29ba0e96d5e5cadab15c1927c7c5b96ed4954b4d86676fb159438e54b55b8daa",
+        "legacy-key": "0393019999c1309640529d8c2b598b4f36883795a8c183ab9e4f0559eb9a88b6",
+        "content-hash": "b62a217ebfabce85c7acc9fca64aeb92ca94511e210ff8371de283e468ca7900",
+        "state-hash": "f9cfbc795aa96b2341109d1d13d724b8434c30b00d78e73b4a6853067cc5965b",
+        "header-mac": "8db7de3dabba62a3b0de8b6f5aa678b88a4357cf20daaee9d3b9683b408c0fda",
+        "settings-mac": "c337741469d7b0432b414c3d41dfc3850507d27f38e95eb13f444f3d33c176ba"
+      }
+    },
+    {
+      "vault_key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "epoch": 2,
+      "key_id": "808182838485868788898a8b8c8d8e8f",
+      "keys": {
+        "body": "4a3daae3b0176613c9fd4c67a4cda2fea368059098237183233b4ebc79ba876d",
+        "field": "07dc773d712eec09e8c4e37473f97d6bc9493578357370f17d983ebae7e44611",
+        "blob": "125ce3a132917e60cc5648cf41fc012a8dfbda801412b003c71e42933c8c355e",
+        "legacy-key": "207723397db5a877731d94835e59bfad00a98b399ad490ebc84619b7f9fcf58f",
+        "content-hash": "8ff65485a3ce7510741d5b10ff3c1eadb7d888822dfbbfa34980229d563e93ad",
+        "state-hash": "0b3d850c47206260db4531013502bce91f4a67d914662beffa8888f68ead40cc",
+        "header-mac": "982f32f89039573f9fbf88e92fbbae8df9cf1d9ed56629f1bbc4760bb5299023",
+        "settings-mac": "50277068f3d691c9c7d434a65439fd2e337f48a75c37a243e96065c87846dd10"
+      }
+    }
+  ]
+}

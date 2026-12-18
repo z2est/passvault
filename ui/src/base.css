@@ -1,0 +1,114 @@
+/*
+ * 앱과 확장이 맨 먼저 불러오는 기본 스타일입니다.
+ * 토큰은 design/tokens.css를 그대로 불러옵니다. 복사본을 두지 않습니다.
+ */
+@import '../../design/tokens.css';
+@import './fonts.css';
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  /* 한국어는 단어 중간에서 줄을 바꾸지 않습니다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body {
+  margin: 0;
+}
+
+/* 크기는 테두리까지 넣어 잽니다. 컨트롤 높이 토큰(34px, 44px, 56px)이 바깥 크기이기 때문입니다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 초점 링은 focus 2px 실선이고 요소에서 2px 띄웁니다. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/*
+ * 두 문장 이상인 본문과 안내는 문장마다 줄을 바꿉니다. 문구 문자열에 줄바꿈을 넣고
+ * 그 글을 담은 요소에 이 클래스를 겁니다. 한 줄로 두는 것(상태 줄, Toast, 입력 칸 오류, 링크)에는 걸지 않습니다.
+ */
+.sentences {
+  white-space: pre-line;
+}
+
+/*
+ * 입력 칸을 감싼 상자입니다(TextField, SearchField). 테두리와 바탕, 초점 링을 상자가 그리고
+ * 안의 input은 꾸밈을 지웁니다. 높이, 반경, 안쪽 여백, 글자 크기는 컴포넌트가 정합니다.
+ * input은 상자 높이를 채웁니다(누르는 영역). 상자는 min-height만 두므로 height: 100%가 아니라 stretch로 채웁니다.
+ */
+.field-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--field-line);
+  background: var(--field);
+}
+
+.field-box:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+:where(.field-box) input {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  color: var(--text);
+}
+
+:where(.field-box) input:focus-visible {
+  outline: none;
+}
+
+/*
+ * 체크 상자와 라디오는 18px이고 선택 색은 primary입니다(RadioRow).
+ * 두 테마 모두 밝은 상자로 그립니다. 어두운 상자는 테두리 대비가 낮습니다.
+ */
+input:where([type='checkbox'], [type='radio']) {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  color-scheme: light;
+  cursor: pointer;
+}
+
+/*
+ * 상세 화면의 DetailField 묶음입니다. 줄 사이에 rule 선을 긋고 둘레는 line 테두리입니다.
+ * 줄의 바탕은 DetailField가 구간에 맞춰 칠합니다. 중간 구간의 묶음(바탕 bg)은 모서리가 radius-lg입니다.
+ */
+.detail-group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.detail-group:has(> .detail-field.medium) {
+  border-radius: var(--radius-lg);
+}
+
+.detail-group > * + * {
+  border-top: 1px solid var(--rule);
+}

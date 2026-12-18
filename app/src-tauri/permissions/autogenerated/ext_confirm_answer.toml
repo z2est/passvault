@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-confirm-answer"
+description = "Enables the ext_confirm_answer command without any pre-configured scope."
+commands.allow = ["ext_confirm_answer"]
+
+[[permission]]
+identifier = "deny-ext-confirm-answer"
+description = "Denies the ext_confirm_answer command without any pre-configured scope."
+commands.deny = ["ext_confirm_answer"]

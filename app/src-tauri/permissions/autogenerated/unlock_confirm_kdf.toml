@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-unlock-confirm-kdf"
+description = "Enables the unlock_confirm_kdf command without any pre-configured scope."
+commands.allow = ["unlock_confirm_kdf"]
+
+[[permission]]
+identifier = "deny-unlock-confirm-kdf"
+description = "Denies the unlock_confirm_kdf command without any pre-configured scope."
+commands.deny = ["unlock_confirm_kdf"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-reveal-system-manifest"
+description = "Enables the ext_reveal_system_manifest command without any pre-configured scope."
+commands.allow = ["ext_reveal_system_manifest"]
+
+[[permission]]
+identifier = "deny-ext-reveal-system-manifest"
+description = "Denies the ext_reveal_system_manifest command without any pre-configured scope."
+commands.deny = ["ext_reveal_system_manifest"]

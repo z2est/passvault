@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS 앱 서명의 entitlement. tauri.conf.json의 bundle.macOS.entitlements가 가리킵니다.
+
+  비어 있는 것이 의도입니다. 앱은 샌드박스·네트워크·카메라 같은 권한을 쓰지 않고, Hardened Runtime의
+  예외도 두지 않습니다.
+  - WKWebView의 JavaScript JIT는 앱 프로세스가 아니라 시스템이 띄우는 WebContent 프로세스에서 돕니다.
+    그래서 앱에 allow-jit이 필요하지 않습니다. Tauri 앱이 Electron(앱 프로세스 안의 V8)과 다른 점입니다.
+  - 데이터 보호 키체인(keychain.rs)의 접근 그룹은 Developer ID 서명과 함께 6단계에서 정합니다. ad-hoc
+    서명에서는 권한이 없어 last_kdf를 읽고 쓰지 못하고, 기준값이 없는 것으로 다룹니다.
+
+  넣으면 안 되는 것: disable-library-validation, allow-dyld-environment-variables,
+  allow-unsigned-executable-memory, get-task-allow. 항목을 더하려면 scripts/check-entitlements.mjs의 허용
+  목록도 바꾸고 리뷰를 받습니다.
+-->
+<plist version="1.0">
+<dict/>
+</plist>

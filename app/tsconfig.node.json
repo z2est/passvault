@@ -1,0 +1,8 @@
+{
+  // Node에서 도는 시각 테스트(Playwright 설정, 지원 코드, 시험)입니다. Node 기능은 node-shim.d.ts가 선언하고,
+  // 브라우저에서 도는 화면 코드(app/src, 하네스)는 tsconfig.json이 따로 봅니다. 그래서 화면 코드에서
+  // node:fs나 process를 쓰면 타입 오류가 납니다.
+  "extends": "../tsconfig.base.json",
+  "include": ["playwright.config.ts", "tests/node-shim.d.ts", "tests/support", "tests/visual"],
+  "exclude": ["tests/support/fakeBackend.test.ts"]
+}

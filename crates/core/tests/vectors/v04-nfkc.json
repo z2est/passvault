@@ -1,0 +1,53 @@
+{
+  "vector": "V4",
+  "spec": "\uc815\uaddc\ud654 \uc804 1024\ubc14\uc774\ud2b8\uae4c\uc9c0 \ubc1b\uace0, NFKC \uacb0\uacfc\uac00 \ube44\uba74 \uac70\ubd80\ud569\ub2c8\ub2e4. repeat\ub294 input\uc744 \uadf8 \ud69f\uc218\ub9cc\ud07c \uc774\uc740 \uc785\ub825\uc785\ub2c8\ub2e4.",
+  "accept": [
+    {
+      "name": "PW",
+      "input": "test-secret-0001",
+      "nfkc": "test-secret-0001"
+    },
+    {
+      "name": "\uc804\uac01 PW",
+      "input": "\uff54\uff45\uff53\uff54-secret-0001",
+      "nfkc": "test-secret-0001"
+    },
+    {
+      "name": "\ud55c\uae00 NFC",
+      "input": "\ud55c\uae00\ube44\ubc88",
+      "nfkc": "\ud55c\uae00\ube44\ubc88"
+    },
+    {
+      "name": "\ud55c\uae00 NFD",
+      "input": "\u1112\u1161\u11ab\u1100\u1173\u11af\u1107\u1175\u1107\u1165\u11ab",
+      "nfkc": "\ud55c\uae00\ube44\ubc88"
+    },
+    {
+      "name": "1024\ubc14\uc774\ud2b8",
+      "input": "a",
+      "repeat": 1024,
+      "nfkc_len": 1024,
+      "nfkc_sha256": "2edc986847e209b4016e141a6dc8716d3207350f416969382d431539bf292e4a"
+    },
+    {
+      "name": "U+FDFA \u00d7 341(1023\ubc14\uc774\ud2b8, \ud55c \uae00\uc790\uac00 18\uae00\uc790\ub85c \ub298\uc5b4\ub0a8)",
+      "input": "\ufdfa",
+      "repeat": 341,
+      "nfkc_len": 11253,
+      "nfkc_sha256": "84fac06eecf46e251d33a6dcaccabfb2f448594646ab98df5309621557a64acc"
+    }
+  ],
+  "reject": [
+    {
+      "name": "1025\ubc14\uc774\ud2b8",
+      "input": "a",
+      "repeat": 1025,
+      "error": "limit"
+    },
+    {
+      "name": "\ube48 \uc785\ub825",
+      "input": "",
+      "error": "empty"
+    }
+  ]
+}

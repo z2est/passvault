@@ -1,0 +1,23 @@
+[package]
+name = "passvault-types"
+description = "core와 crdt가 함께 쓰는 타입: ID, 세대, 정규 직렬화, 봉인된 바이트, 해시 값, 핸들 트레이트"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# 암호 크레이트와 zeroize를 넣지 않습니다.
+[dependencies]
+base64.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

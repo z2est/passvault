@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-rotate-recovery-words"
+description = "Enables the rotate_recovery_words command without any pre-configured scope."
+commands.allow = ["rotate_recovery_words"]
+
+[[permission]]
+identifier = "deny-rotate-recovery-words"
+description = "Denies the rotate_recovery_words command without any pre-configured scope."
+commands.deny = ["rotate_recovery_words"]

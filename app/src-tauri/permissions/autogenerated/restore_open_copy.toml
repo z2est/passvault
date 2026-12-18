@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-restore-open-copy"
+description = "Enables the restore_open_copy command without any pre-configured scope."
+commands.allow = ["restore_open_copy"]
+
+[[permission]]
+identifier = "deny-restore-open-copy"
+description = "Denies the restore_open_copy command without any pre-configured scope."
+commands.deny = ["restore_open_copy"]

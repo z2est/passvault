@@ -1,0 +1,8 @@
+# cargo audit 예외. 항목마다 이유를 적습니다.
+[advisories]
+ignore = [
+    # chrono 유지 중단. serde_with의 꺼진 선택 의존성이라 Cargo.lock에만 있고 빌드되지 않습니다.
+    # cargo deny는 실제 의존성 그래프로 같은 검사를 하고 이 항목을 잡지 않습니다.
+    # chrono가 의존성 그래프에 들어오면(cargo tree --workspace --target all -i chrono) 이 예외를 지웁니다.
+    "RUSTSEC-2026-0543",
+]

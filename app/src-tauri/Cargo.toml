@@ -1,0 +1,94 @@
+[package]
+name = "passvault-app"
+description = "PassVault 데스크톱·모바일 앱"
+authors = ["ChrisPark (durx4)"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+name = "passvault_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.8.0", default-features = false, features = ["isolation"] }
+
+[dependencies]
+# 3단어 확인의 단어 목록(BIP39 영어). core와 같은 판·기능입니다.
+bip39.workspace = true
+# 3단어 확인에서 물을 번호를 고릅니다.
+getrandom.workspace = true
+passvault-core.workspace = true
+passvault-crdt.workspace = true
+passvault-sync.workspace = true
+passvault-host.workspace = true
+# 확장 주소 매칭의 공용 접미사 목록(site.rs). 목록을 코드로 컴파일해 넣으므로
+# 실행 중에 내려받거나 파일을 읽지 않습니다. 2.1.275는 2026-12-08 공개입니다. 배포마다 공개 7일이 지난 최신 판으로
+# 올립니다.
+psl = { version = "=2.1.275", default-features = false, features = ["helpers"] }
+serde.workspace = true
+# 확장 호스트 매니페스트를 쓰고 읽습니다.
+serde_json.workspace = true
+# 입력 비밀번호와 확인 칸 비교.
+subtle.workspace = true
+thiserror.workspace = true
+tauri = { version = "=2.13.0", default-features = false, features = ["wry", "isolation", "common-controls-v6"] }
+# 강도를 KDF에 들어가는 NFKC 결과로 잽니다. core와 같은 판입니다.
+unicode-normalization.workspace = true
+# 확장 주소 매칭의 WHATWG URL 해석과 UTS 46 호스트 처리(site.rs). Tauri가 이미 끌어오는 판입니다.
+url = { version = "=2.5.9", default-features = false, features = ["std"] }
+# 3단어 확인에서 입력 단어의 소문자 사본을 지웁니다(기본 목록).
+zeroize.workspace = true
+zxcvbn.workspace = true
+
+[dev-dependencies]
+# 처음 설정 테스트가 낮은 Argon2 설정(INSECURE_TEST_COST)으로 볼트를 만들고 엽니다.
+# 일반 의존에서는 꺼져 있는지 scripts/check.sh가 봅니다.
+passvault-core = { workspace = true, features = ["test-params"] }
+# 확장 응답에 비밀값이 나오지 않는지 보는 테스트 도구(secret_scan).
+passvault-host = { workspace = true, features = ["test-tools"] }
+# csp.rs 테스트가 isolation style 해시(base64, sha2)를 다시 계산합니다.
+base64.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
+
+# 프로세스 보호(process_guard.rs): macOS ptrace(PT_DENY_ATTACH), unix setrlimit(RLIMIT_CORE)와
+# _exit. Tauri가 이미 끌어오는 판입니다.
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
+
+# 잠금 해제의 무거운 KDF 기준값(last_kdf)을 키체인에 둡니다(keychain.rs). 아래 objc2 계열은 Tauri가 이미 끌어오는
+# 판이고, 잠금 감지(NSWorkspace·NSDistributedNotificationCenter 알림, lock.rs)에 기능만 더 켭니다.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "=0.6.2"
+objc2 = "=0.6.5"
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "NSPasteboard", "NSWorkspace"] }
+objc2-core-foundation = { version = "=0.3.2", default-features = false, features = ["std", "CFBase", "CFData", "CFDictionary", "CFNumber", "CFString", "CFURL"] }
+objc2-foundation = { version = "=0.3.2", default-features = false, features = ["std", "block2", "NSArray", "NSData", "NSDistributedNotificationCenter", "NSError", "NSLocale", "NSNotification", "NSOperation", "NSString", "NSURL"] }
+# 확장 복사 알림(UNUserNotificationCenter). Tauri가 이미 끌어오는 판입니다.
+objc2-user-notifications = { version = "=0.3.2", default-features = false, features = ["std", "bitflags", "block2", "UNNotificationContent", "UNNotificationRequest", "UNNotificationSettings", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+# 확장 호스트의 서명 확인(SecCode·SecStaticCode·SecRequirement·CSCommon)에 기능만 더 켭니다.
+# 호스트 크레이트와 같은 판입니다.
+objc2-security = { version = "=0.3.2", default-features = false, features = ["std", "SecBase", "SecItem", "CSCommon", "SecCode", "SecStaticCode", "SecRequirement"] }
+
+[target.'cfg(windows)'.dependencies]
+# Tauri가 이미 끌어오는 버전만 씁니다.
+webview2-com = "=0.39.1"
+windows = { version = "=0.62.2", default-features = false, features = ["std"] }
+# 프로세스 보호(process_guard.rs): DLL 검색 경로(LibraryLoader), 프로세스 DACL(Security, Authorization,
+# Threading), WER 끄기(Diagnostics_Debug의 SetErrorMode, ErrorReporting), 핸들 닫기(Foundation).
+# deny.toml이 막는 네트워크 기능은 켜지 않습니다.
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_ErrorReporting",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+] }

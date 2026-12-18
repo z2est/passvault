@@ -1,0 +1,27 @@
+{
+  "name": "@passvault/app",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc --noEmit -p tsconfig.node.json",
+    "tauri": "tauri",
+    "test:visual": "playwright test",
+    "test:visual:summary": "node tests/visual/summary.mjs"
+  },
+  "dependencies": {
+    "@passvault/ui": "workspace:*",
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.0",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@tauri-apps/cli": "2.13.0",
+    "svelte": "catalog:",
+    "svelte-check": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

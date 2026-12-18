@@ -1,0 +1,22 @@
+[package]
+name = "passvault-crdt"
+description = "도트, 버전 벡터, OR-Map, MV-Register, OR-Set, 삭제 기록 정리"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+# core에는 어떤 종류(일반·dev·빌드)로도 의존하지 않습니다. 시나리오 테스트는 crates/crdt-scenarios.
+# 직접 의존은 scripts/check.sh의 허용 목록과 맞춥니다.
+passvault-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

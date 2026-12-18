@@ -1,0 +1,61 @@
+[package]
+name = "passvault-core"
+description = "암호화, 볼트 포맷, 키 헤더, 마이그레이션"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# 낮은 Argon2 설정을 만드는 테스트 생성자를 켭니다.
+# 앱과 다른 크레이트의 일반 의존에서 켜지 않습니다. scripts/check.sh가 확인합니다.
+test-params = []
+
+[dependencies]
+passvault-types.workspace = true
+argon2.workspace = true
+base64.workspace = true
+# 코드에서 직접 부르지 않고 argon2 안의 Blake2b에 zeroize 기능을 켜려고 둡니다(src/kdf.rs).
+blake2.workspace = true
+bip39.workspace = true
+chacha20poly1305.workspace = true
+# 코드에서 직접 부르지 않고 chacha20poly1305 안의 Poly1305 상태와 키스트림 버퍼에 zeroize 기능을
+# 켜려고 둡니다(src/crypto.rs).
+cipher.workspace = true
+poly1305.workspace = true
+getrandom.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+unicode-normalization.workspace = true
+zeroize.workspace = true
+# 볼트 파일·device.json의 JSON.
+serde.workspace = true
+serde_json.workspace = true
+# 키 보호 메모리(src/protected.rs).
+region.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# 키 이중 보호(src/protected.rs의 CryptProtectMemory)와 볼트 폴더 저장(src/storage/windows.rs):
+# 소유자 전용 DACL(Win32_Security, Win32_Security_Authorization, Win32_System_Threading의 프로세스 토큰),
+# 이름 바꾸기 쓰기 보장(Win32_Storage_FileSystem의 MoveFileExW), 핸들 닫기(Win32_Foundation).
+# deny.toml이 막는 네트워크 기능은 켜지 않습니다.
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+hex.workspace = true
+proptest.workspace = true
+# 볼트 폴더 저장 테스트의 임시 폴더.
+tempfile.workspace = true
+
+[lints]
+workspace = true

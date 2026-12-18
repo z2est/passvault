@@ -1,0 +1,24 @@
+[package]
+name = "passvault-crdt-scenarios"
+description = "core 실제 키와 crdt를 함께 쓰는 사고 시나리오 테스트(테스트 전용, 라이브러리 없음)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# passvault-crdt의 의존 그래프에 core가 없도록 시나리오를 여기 둡니다. 의존은 dev만 둡니다
+# (scripts/check.sh가 확인).
+
+[dev-dependencies]
+# test-params는 낮은 Argon2 비용과 고정 키 생성자를 켭니다.
+passvault-core = { workspace = true, features = ["test-params"] }
+passvault-crdt.workspace = true
+passvault-types.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
+# 볼트 폴더.
+tempfile.workspace = true
+
+[lints]
+workspace = true

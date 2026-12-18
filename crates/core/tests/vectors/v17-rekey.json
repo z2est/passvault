@@ -1,0 +1,57 @@
+{
+  "vector": "V17",
+  "spec": "V10·V14의 값을 Rekeyer((1, KID1) -> (2, KID2))로 바꾼 결과가 VK2, (2, KID2)로 처음부터 만든 이 해시와 같아야 합니다. 봉인은 nonce가 달라 비교하지 않고, 다시 봉인한 값을 VK2로 연 평문으로 비교합니다. 저장소 밖 독립 구현(hashlib)으로 계산했습니다.",
+  "vault_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "from": {
+    "vault_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "epoch": 1,
+    "key_id": "909192939495969798999a9b9c9d9e9f"
+  },
+  "to": {
+    "vault_key": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "epoch": 2,
+    "key_id": "808182838485868788898a8b8c8d8e8f"
+  },
+  "entry_id": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+  "cases": [
+    {
+      "name": "text",
+      "location": "field",
+      "value": "040000000203000000047465787403000000074578616d706c65",
+      "hash": "72b16c9d34a410af5e0e2ab7d570ba103d200277cd7b22e27ec3ab5d6c1c3a0c",
+      "path": ["title"]
+    },
+    {
+      "name": "secret",
+      "location": "field",
+      "value": "040000000203000000067365637265740300000010746573742d7365637265742d30303031",
+      "hash": "762637d00207751228aae817bcd0e9dcc5581749690a71160e9264331abf071a",
+      "path": ["password"]
+    },
+    {
+      "name": "file",
+      "location": "field",
+      "value": "0400000002030000000466696c6505000000020300000007626c6f625f69640200000010e0e1e2e3e4e5e6e7e8e9eaebecedeeef030000000473697a65010000000000000005",
+      "hash": "7778ded3e1892c65a9ed223fae0aa407fd641881348971cac11d5a33d9e621ef",
+      "path": ["file"]
+    },
+    {
+      "name": "kind",
+      "location": "entry",
+      "value": "040000000203000000046b696e6403000000056c6f67696e",
+      "hash": "96b228c7bc73283f072351e02aedcf4f92098be0e51b872d2d60755bb3381d67"
+    },
+    {
+      "name": "tag",
+      "location": "tag",
+      "value": "040000000203000000037461670300000003646576",
+      "hash": "fd2607ddc1121341c26c41b5b36310150f9b5ab37f2026b827f80f71d24e3fdd"
+    },
+    {
+      "name": "tombstone",
+      "location": "tombstone",
+      "value": "04000000020300000009746f6d6273746f6e650400000000",
+      "hash": "1f20f0d9dc8653a2afb8b73b6724c959a3592ffeb396f91f9f772e0e766c8c1b"
+    }
+  ]
+}

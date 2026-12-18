@@ -1,0 +1,50 @@
+{
+  "vector": "V14",
+  "spec": "VK1, (1, KID1)의 도트 해시 키. text 제목 Example(field, EID, [title]), V10의 secret(field, EID, [password]), V11의 file(field, EID, [file]), kind login(entry), tag dev, tombstone. 모든 location의 항목은 EID입니다. value는 canon(value) 바이트입니다. 저장소 밖 독립 구현(hashlib)으로 계산했습니다.",
+  "vault_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+  "vault_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "epoch": 1,
+  "key_id": "909192939495969798999a9b9c9d9e9f",
+  "entry_id": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+  "cases": [
+    {
+      "name": "text",
+      "location": "field",
+      "value": "040000000203000000047465787403000000074578616d706c65",
+      "hash": "800177668da1612b9c2b8975fdd4dea5ea60edb7f943a5351396b22054bc84e9",
+      "path": ["title"]
+    },
+    {
+      "name": "secret",
+      "location": "field",
+      "value": "040000000203000000067365637265740300000010746573742d7365637265742d30303031",
+      "hash": "30d53ea0ebebce61df0bf125e92888413b8eceff83e50f73b0f411503b341cd5",
+      "path": ["password"]
+    },
+    {
+      "name": "file",
+      "location": "field",
+      "value": "0400000002030000000466696c6505000000020300000007626c6f625f69640200000010e0e1e2e3e4e5e6e7e8e9eaebecedeeef030000000473697a65010000000000000005",
+      "hash": "56d4122a295fd5f02f943a9ce32e7e237d3bbe0ee94b2b6c1fc7478350723b58",
+      "path": ["file"]
+    },
+    {
+      "name": "kind",
+      "location": "entry",
+      "value": "040000000203000000046b696e6403000000056c6f67696e",
+      "hash": "fc89e7e5bc8e017a8b8d3a50e0a82c16fa83d9d1c594edbdd93b64838ea62e31"
+    },
+    {
+      "name": "tag",
+      "location": "tag",
+      "value": "040000000203000000037461670300000003646576",
+      "hash": "82c04ec660593c257158e4a46ebc964091292c8affd5f86760d2a3b7c70573bc"
+    },
+    {
+      "name": "tombstone",
+      "location": "tombstone",
+      "value": "04000000020300000009746f6d6273746f6e650400000000",
+      "hash": "58fd0a1ceccea6821f5de7379a8dc647da4d20169b606be411a4d7a61a496def"
+    }
+  ]
+}

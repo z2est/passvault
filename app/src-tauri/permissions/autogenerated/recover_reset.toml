@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recover-reset"
+description = "Enables the recover_reset command without any pre-configured scope."
+commands.allow = ["recover_reset"]
+
+[[permission]]
+identifier = "deny-recover-reset"
+description = "Denies the recover_reset command without any pre-configured scope."
+commands.deny = ["recover_reset"]

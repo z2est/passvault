@@ -1,0 +1,104 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "app/src-tauri"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/z2est/passvault-oss"
+
+[workspace.dependencies]
+passvault-types = { path = "crates/types" }
+passvault-core = { path = "crates/core" }
+passvault-crdt = { path = "crates/crdt" }
+passvault-sync = { path = "crates/sync" }
+passvault-host = { path = "crates/host" }
+# 외부 크레이트는 공개 후 7일이 지난 버전으로 정확히 고정합니다.
+base64 = "=0.23.1"
+getrandom = "=0.4.3"
+hex = "=0.4.3"
+serde = { version = "=1.0.228", features = ["derive"] }
+# unbounded_depth 기능을 켜지 않습니다.
+# 1.0.157(2026-12-07 공개)은 7일 유예의 보안 수정 예외입니다.
+# RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659가 1.0.156·1.0.157에서 고쳐졌습니다.
+serde_json = "=1.0.157"
+thiserror = "=2.0.21"
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+# Rust 메시지 타입에서 TypeScript 타입을 만듭니다. 테스트에서만 derive합니다.
+# 12.0.1은 2026-01-31 공개입니다. 기본 기능 serde-compat로 serde 이름 속성을 따릅니다. no-serde-warnings는
+# ts-rs가 쓰지 않는 serde 속성(deny_unknown_fields, deserialize_with)마다 빌드 중 찍는 경고 문구를 끕니다.
+ts-rs = { version = "=12.0.1", features = ["no-serde-warnings"] }
+# 볼트 폴더 저장 테스트의 임시 폴더(core·crdt-scenarios dev 의존). 3.27.0은 2026-03-11 공개입니다.
+tempfile = "=3.27.0"
+# 암호. RustCrypto 크레이트는 digest 0.11 계열로 맞춥니다.
+# alloc을 켜지 않습니다. hash_password_into는 메모리 블록을 지우지 않고 해제하므로, 지우는 버퍼를
+# 직접 넘기는 hash_password_into_with_memory만 씁니다.
+argon2 = { version = "=0.6.0", default-features = false, features = ["zeroize"] }
+# argon2의 zeroize 기능은 blake2/zeroize를 켜지 않습니다. Argon2 초기 해시 H0가 남는 Blake2b 상태를
+# Drop에서 지우도록 argon2가 쓰는 판 그대로 기능만 켭니다.
+blake2 = { version = "=0.11.0", default-features = false, features = ["zeroize"] }
+hkdf = "=0.13.0"
+# zeroize: HMAC·SHA-256 내부 상태를 Drop에서 지웁니다(hkdf도 이 hmac을 씁니다).
+hmac = { version = "=0.13.0", features = ["zeroize"] }
+# XChaCha20-Poly1305. zeroize: 봉인 키와 ChaCha 상태(chacha20/zeroize)를 Drop에서 지웁니다.
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["zeroize"] }
+# chacha20poly1305의 zeroize 기능은 아래 둘을 켜지 않습니다. chacha20poly1305가 쓰는 판 그대로 기능만
+# 켭니다. poly1305: 메시지마다 만드는 Poly1305 키(r, s)와 상태.
+# cipher: 스트림 래퍼의 키스트림 버퍼(block-buffer/zeroize).
+poly1305 = { version = "=0.9.1", default-features = false, features = ["zeroize"] }
+cipher = { version = "=0.5.2", default-features = false, features = ["zeroize"] }
+sha2 = { version = "=0.11.3", default-features = false, features = ["zeroize"] }
+# std·alloc을 켜지 않습니다(serde, 정규화 할당, Vec을 돌려주는 to_entropy가 없음).
+bip39 = { version = "=3.0.0", default-features = false, features = ["zeroize"] }
+unicode-normalization = { version = "=0.1.26", default-features = false, features = ["std"] }
+zeroize = { version = "=1.9.2", features = ["std"] }
+# 키 보호 메모리: 고정(mlock·VirtualLock), 보호 페이지, 페이지 할당.
+region = "=4.0.2"
+# Windows의 키 이중 보호(CryptProtectMemory). region이 쓰는 판과 같게 둡니다.
+# deny.toml이 막는 네트워크 기능은 켜지 않습니다.
+windows-sys = { version = "=0.61.2", features = ["Win32_Security_Cryptography"] }
+subtle = { version = "=2.6.1", default-features = false, features = ["std"] }
+# 새 마스터 비밀번호의 강도. 3.1.2는 2026-11-29 공개입니다. derive_builder를 끄려고
+# 기본 기능을 끕니다(앱은 zxcvbn 함수만 씁니다).
+zxcvbn = { version = "=3.1.2", default-features = false }
+
+[workspace.lints.cargo]
+# 크레이트가 아직 비어 있어 의존 방향만 선언해 둔 의존성이 쓰이지 않습니다.
+# 방향은 deny.toml의 wrappers로 강제합니다. 크레이트에 코드가 생기면 이 줄을 지웁니다.
+unused_dependencies = "allow"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+disallowed_types = "deny"
+disallowed_methods = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# crdt 법칙 테스트(crates/crdt/tests/laws.rs, 사례 4000개)가 최적화하지 않은 빌드에서 2분 가까이
+# 걸려 테스트 프로필에서만 passvault-crdt를 최적화합니다. 다른 크레이트와 dev 빌드는 그대로이고,
+# debug-assertions·overflow-checks는 dev에서 이어받아 켜진 채입니다.
+[profile.test.package.passvault-crdt]
+opt-level = 2
+
+# 개발 빌드(`pnpm tauri dev`)의 잠금 해제·처음 설정이 Argon2 기본 비용에서 6~10초 걸려 argon2와 그 안의
+# Blake2b만 최적화합니다. 테스트 프로필도 이어받습니다. debug-assertions·overflow-checks는 켜진 채입니다.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
