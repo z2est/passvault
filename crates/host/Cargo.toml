@@ -39,8 +39,8 @@ objc2-security = { version = "=0.3.2", default-features = false, features = ["st
 test-tools = []
 # 끝에서 끝까지 테스트 빌드 전용: 홈 폴더를 사용자 데이터베이스 대신 환경변수 `PASSVAULT_E2E_HOME`에서 받아, 실제
 # 호스트 바이너리를 테스트용 HOME의 앱 소켓에 잇습니다. `scripts/check.sh`의 끝에서 끝까지 단계만 따로 된 target 폴더에서
-# 켜고, 배포 빌드(`scripts/build-macos.sh`)는 이 기능이 꺼졌는지와 바이너리에 그 이름이 없는지 확인합니다. 서명 확인은
-# 바꾸지 않습니다.
+# 켭니다. 배포 빌드(`scripts/build-macos.sh`)는 이 기능 없이 빌드하고, `scripts/verify-macos-app.sh`가 바이너리에 그
+# 이름이 없는지 봅니다. 서명 확인은 바꾸지 않습니다.
 e2e-home = []
 
 [dev-dependencies]

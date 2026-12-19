@@ -2402,7 +2402,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-app"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64 0.23.1",
  "bip39",
@@ -2439,7 +2439,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "argon2",
  "base64 0.23.1",
@@ -2468,7 +2468,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-crdt"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "passvault-types",
  "proptest",
@@ -2479,7 +2479,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-crdt-scenarios"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "passvault-core",
  "passvault-crdt",
@@ -2491,7 +2491,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-host"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "getrandom 0.4.3",
  "hex",
@@ -2512,7 +2512,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-sync"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "passvault-core",
  "passvault-crdt",
@@ -2520,7 +2520,7 @@ dependencies = [
 
 [[package]]
 name = "passvault-types"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.3",

@@ -1,0 +1,6 @@
+{
+  "description": {
+    "message": "Finds the PassVault items for the site you are on and has the PassVault app copy the username or password.",
+    "description": "Chrome Web Store summary and chrome://extensions description. 132 characters or fewer."
+  }
+}

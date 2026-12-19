@@ -2,7 +2,9 @@
 // (허용 의존성은 @playwright/test뿐). Playwright 설정과 시각 테스트의 지원 코드는 Node에서 돌고
 // 파일을 읽고 경로를 만드는 데 이 몇 가지만 씁니다. @types/node를 허용하면 이 파일을 지웁니다.
 
-declare class Buffer extends Uint8Array {}
+declare class Buffer extends Uint8Array {
+  toString(encoding?: 'base64'): string;
+}
 
 declare const process: { env: Record<string, string | undefined> };
 

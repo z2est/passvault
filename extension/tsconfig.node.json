@@ -5,8 +5,10 @@
   "include": [
     "vite.config.ts",
     "playwright.config.ts",
+    "playwright.store.config.ts",
     "../app/tests/node-shim.d.ts",
     "tests/visual",
+    "tests/store",
     "tests/support/screens.ts"
   ]
 }

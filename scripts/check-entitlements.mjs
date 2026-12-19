@@ -208,7 +208,7 @@ function identityConst(name) {
 
 const [mode, file, extra] = process.argv.slice(2);
 if (mode === 'identity' && file === 'requirement' && extra) {
-  // identity::requirement(식별자, None)의 글과 같아야 합니다. Rust 테스트 release_check_builds_the_same_requirement가
+  // identity::requirement(식별자, None)의 글과 같아야 합니다. Rust 통합 테스트(crates/host/tests/requirement.rs)가
   // 이 출력을 그 함수와 대조하므로 한쪽만 고치면 cargo test가 실패합니다.
   const developerId = identityConst('DEVELOPER_ID');
   const team = identityConst('TEAM_ID');

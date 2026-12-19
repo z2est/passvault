@@ -16,6 +16,7 @@ const ALLOWED_KEYS = [
   'name',
   'version',
   'description',
+  'default_locale',
   'key',
   'minimum_chrome_version',
   'permissions',
@@ -24,6 +25,17 @@ const ALLOWED_KEYS = [
   'content_security_policy',
   'externally_connectable',
 ];
+/** 언어별 설명입니다(`_locales/<언어>/messages.json`). 웹 스토어는 이 폴더로 등록 글의 언어 목록을 만듭니다. */
+const LOCALES = import.meta.glob<Record<string, { message: string }>>(
+  '../_locales/*/messages.json',
+  {
+    eager: true,
+    import: 'default',
+  },
+);
+/** 웹 스토어 요약(매니페스트 description)의 글자 수 상한입니다. */
+const MAX_DESCRIPTION = 132;
+
 const ALLOWED_PERMISSIONS = ['nativeMessaging', 'activeTab'];
 const CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; " +
@@ -106,6 +118,29 @@ describe('매니페스트', () => {
       content_security_policy: { extension_pages: "script-src 'self'; connect-src *" },
     };
     expect(problems(loose)).toContain('CSP가 기대값과 다릅니다');
+  });
+
+  it('설명은 언어마다 있고 132자 이하입니다', () => {
+    expect(manifest.description).toBe('__MSG_description__');
+    const locales = Object.entries(LOCALES).map(
+      ([path, messages]) => [path.split('/').at(-2) ?? '', messages] as const,
+    );
+    expect(locales.map(([locale]) => locale).sort()).toEqual(['en', 'ko']);
+    expect(locales.map(([locale]) => locale)).toContain(manifest.default_locale);
+    for (const [locale, messages] of locales) {
+      expect(Object.keys(messages), locale).toEqual(['description']);
+      const text = messages['description']?.message ?? '';
+      expect(text.trim().length, locale).toBeGreaterThan(0);
+      expect([...text].length, locale).toBeLessThanOrEqual(MAX_DESCRIPTION);
+    }
+  });
+
+  it('아이콘은 크기마다 그 크기의 확장 아이콘 파일입니다', () => {
+    const icon = (size: string) => `icons/extension-icon-${size}.png`;
+    expect(manifest.icons).toEqual(
+      Object.fromEntries(['16', '32', '48', '128'].map((size) => [size, icon(size)])),
+    );
+    expect(manifest.action.default_icon).toEqual({ '16': icon('16'), '32': icon('32') });
   });
 
   it('key가 호스트·앱의 확장 ID(identity.rs)를 만듭니다', async () => {

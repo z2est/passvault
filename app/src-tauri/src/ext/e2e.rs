@@ -8,7 +8,8 @@
 //!   스레드(`listen`)만 Tauri 없이 이 테스트가 돌립니다. 클립보드는 테스트 대역이고 시스템 클립보드는 건드리지 않습니다.
 //! - **서명 확인**: 대역 없이 양쪽 모두 실제로 합니다. 개발 빌드의 요구 조건은 같은 폴더 상대 실행 파일의 cdhash
 //!   하나이므로, 테스트용 HOME 안 `bin/`에 호스트와 이 테스트 실행 파일(`passvault-app` 이름)을 나란히 둡니다.
-//!   그러면 호스트는 이 프로세스를 앱으로, 앱(이 프로세스)은 그 호스트를 호스트로 확인합니다.
+//!   그러면 호스트는 이 프로세스를 앱으로, 앱(이 프로세스)은 그 호스트를 호스트로 확인합니다. 끝에서는 앱 자리에 다른
+//!   실행 파일(`/usr/bin/true`)을 둔 호스트 사본이 이 프로세스를 `app_untrusted`로 거부하는지 봅니다.
 //! - **폴더**: 볼트, 소켓, 토큰, 실행 파일 사본은 모두 테스트용 HOME 안입니다. 사용자 볼트 폴더와 Chrome 폴더, 시스템
 //!   Native Messaging 폴더에는 닿지 않습니다(등록 코드를 부르지 않음).
 //!
@@ -189,6 +190,13 @@ impl Extension {
                 String::from_utf8_lossy(&raw)
             )
         })
+    }
+
+    /// 앱까지 가지 못하고 호스트가 낸 오류 응답의 코드입니다(날 응답, `decode_reply`를 거치지 않음).
+    fn host_error(&mut self) -> serde_json::Value {
+        let (_, raw) = self.send(Req::Status {});
+        let reply: serde_json::Value = serde_json::from_slice(&raw).unwrap();
+        reply["err"]["code"].clone()
     }
 
     fn copy(&mut self, origin: &str, id: &str, field: CopyField) -> Response {
@@ -385,7 +393,14 @@ fn extension_copy_goes_through_the_real_host_and_clears() {
 
     // 테스트용 HOME을 주지 않은 호스트는 사용자 홈으로 돌아가지 않고 앱이 없는 것으로 답합니다.
     let mut lost = Extension::spawn(&host, None);
-    let (_, raw) = lost.send(Req::Status {});
-    let reply: serde_json::Value = serde_json::from_slice(&raw).unwrap();
-    assert_eq!(reply["err"]["code"], "app_offline", "{reply}");
+    assert_eq!(lost.host_error(), "app_offline");
+
+    // 상대 서명 확인의 거부 쪽: 같은 폴더의 앱 실행 파일이 다른 프로그램이면, 호스트는 소켓 건너편의 이
+    // 프로세스를 앱으로 받지 않습니다.
+    let stranger = home.join("bin-stranger");
+    fs::create_dir(&stranger).unwrap();
+    fs::copy(&host, stranger.join(HOST_EXECUTABLE)).unwrap();
+    fs::copy("/usr/bin/true", stranger.join(APP_EXECUTABLE)).unwrap();
+    let mut untrusted = Extension::spawn(&stranger.join(HOST_EXECUTABLE), Some(&home));
+    assert_eq!(untrusted.host_error(), "app_untrusted");
 }

@@ -18,8 +18,15 @@ import type {
   SiteOk,
   StatusOk,
 } from '../protocol.gen';
-// 호스트 이름과 목록 항목 수 상한은 Rust 상수에서 만든 값입니다.
-import { HOST_NAME, MAX_SEARCH_ITEMS, MAX_SITE_ITEMS } from '../protocol.gen';
+// 호스트 이름, 목록 항목 수 상한, 번호·초의 범위는 Rust 상수에서 만든 값입니다.
+import {
+  CLEAR_SECONDS_MAX,
+  CLEAR_SECONDS_MIN,
+  HOST_NAME,
+  MAX_ID,
+  MAX_SEARCH_ITEMS,
+  MAX_SITE_ITEMS,
+} from '../protocol.gen';
 
 /** 응답을 기다리는 상한입니다. 넘으면 그 요청은 `internal`입니다. 복사 확인도 곧바로 답하므로 길게 두지 않습니다. */
 export const REPLY_TIMEOUT_MS = 15_000;
@@ -181,10 +188,10 @@ const ERROR_CODES: readonly ErrorCode[] = [
   'internal',
 ];
 
-/** 클립보드 비우기까지 남은 초의 범위입니다(호스트 `CLEAR_SECONDS`와 같음). */
-const CLEAR_SECONDS = { min: 10, max: 300 };
-/** retryAfter의 범위입니다(1 이상 올림, 호스트 `ErrorBody` 검사와 같음). */
-const RETRY_SECONDS = { min: 1, max: 2 ** 31 - 1 };
+/** 클립보드 비우기까지 남은 초의 범위입니다(호스트 `CLEAR_SECONDS`). */
+const CLEAR_SECONDS = { min: CLEAR_SECONDS_MIN, max: CLEAR_SECONDS_MAX };
+/** retryAfter의 범위입니다(1 이상 올림, 호스트 `ErrorBody` 검사와 같은 1 ~ `MAX_ID`). */
+const RETRY_SECONDS = { min: 1, max: MAX_ID };
 /** 제목·아이디 상한(200글자, 말줄임 포함)과 호스트 상한(253바이트)을 넉넉히 덮는 문자열 길이 상한입니다. */
 const MAX_TEXT = 1024;
 

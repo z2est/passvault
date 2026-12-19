@@ -71,4 +71,8 @@ export const MAX_SITE_ITEMS = 50;
 // prettier-ignore
 export const MAX_SEARCH_ITEMS = 20;
 // prettier-ignore
+export const CLEAR_SECONDS_MIN = 10;
+// prettier-ignore
+export const CLEAR_SECONDS_MAX = 300;
+// prettier-ignore
 export const HOST_NAME = "com.passvault.host";

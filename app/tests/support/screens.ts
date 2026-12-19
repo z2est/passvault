@@ -1501,7 +1501,7 @@ SCREENS.push(
     exemptions: STEP_EXEMPTIONS,
   },
   // 업데이트 방법(desktop-update-help). 대화상자 뒤는 앱 버전 안내 화면을 scrim으로 덮습니다.
-  // 기준 화면의 버전(0.3.0, 0.4.0)과 가짜 백엔드의 버전(1.2, 1.4, desktop-lock-outdated)이 다릅니다.
+  // 기준 화면의 버전(0.3.0, 0.4.0)과 가짜 백엔드의 버전(desktop-lock-outdated)이 다릅니다.
   {
     id: 'desktop-update-help',
     url: '/tests/harness/app.html?vault=locked&unlock=app_too_old',

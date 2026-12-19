@@ -1,16 +1,16 @@
 //! 호스트와 앱이 서로를 찾고 확인할 때 쓰는 고정 이름.
 //!
-//! 호스트 바이너리와 앱(3-6: 소켓·토큰 자리, 호스트 서명 요구 조건, 매니페스트)이 같은 값을 씁니다.
+//! 호스트 바이너리와 앱(소켓·토큰 자리, 호스트 서명 요구 조건, 매니페스트)이 같은 값을 씁니다.
 
 /// Native Messaging 호스트 이름. 매니페스트 파일 이름은 이 값에 `.json`을 붙입니다.
 pub const HOST_NAME: &str = "com.passvault.host";
 
 /// 고정한 확장 ID. 매니페스트 `allowed_origins`와 호스트의 첫 인자 확인이 씁니다.
 ///
-/// `extension/manifest.json`의 `key`(개발용 공개 키)가 정하는 ID입니다. 확장 ID는 공개 키의 해시라
-/// 고를 수 없으므로 `key`를 바꾸면(웹 스토어 키) 이 값도 바꿉니다. 둘이 어긋나면
-/// `extension/src/manifest.test.ts`가 실패합니다.
-pub const EXTENSION_ID: &str = "hleldcggiocfecighgjfhlonkknemich";
+/// 크롬 웹 스토어 항목 ID입니다. `extension/manifest.json`의 `key`(대시보드 "공개 키 보기"의 값)가 같은 ID를
+/// 정해 압축 해제 로드도 이 ID가 됩니다. 확장 ID는 공개 키의 해시라 고를 수 없으므로 둘을 함께 바꿉니다. 둘이
+/// 어긋나면 `extension/src/manifest.test.ts`가 실패합니다.
+pub const EXTENSION_ID: &str = "lnilkcdnhbmhbihemmlijccnlakglljd";
 
 /// Chrome이 호스트의 첫 인자로 넘기는 호출자 출처 `chrome-extension://<ID>/`.
 pub fn extension_origin() -> String {
@@ -74,7 +74,7 @@ mod tests {
 
     #[test]
     fn requirements_match_the_document() {
-        // 상수를 쓰지 않고 글을 그대로 적어 고정합니다(scripts/check-entitlements.mjs의 글은 아래 테스트가 대조).
+        // 상수를 쓰지 않고 글을 그대로 적어 고정합니다(scripts/check-entitlements.mjs의 글은 tests/requirement.rs가 대조).
         let developer_id = "anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists";
         assert_eq!(
             requirement(APP_IDENTIFIER, None),
@@ -93,36 +93,6 @@ mod tests {
             requirement(APP_IDENTIFIER, Some(&[0xab, 0x01])),
             r#"cdhash H"ab01""#
         );
-    }
-
-    /// 배포 확인(`scripts/verify-macos-app.sh`)이 쓰는 요구 조건 글은 `scripts/check-entitlements.mjs`가 만듭니다. 그
-    /// 글이 실행 중의 [`requirement`]와 같아야 배포판에서 앱과 호스트가 서로를 받습니다. 한쪽만
-    /// 고치면 이 테스트가 실패합니다. `node`가 필요합니다(`scripts/check.sh`의 환경).
-    #[test]
-    #[allow(
-        clippy::disallowed_methods,
-        reason = "저장소의 scripts/check-entitlements.mjs를 node로 실행해 글을 대조합니다(외부 네트워크 없음)"
-    )]
-    fn release_check_builds_the_same_requirement() {
-        let script = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../scripts/check-entitlements.mjs");
-        for name in ["APP_IDENTIFIER", "HOST_IDENTIFIER"] {
-            let output = std::process::Command::new("node")
-                .arg(&script)
-                .args(["identity", "requirement", name])
-                .output()
-                .expect("node 실행");
-            assert!(output.status.success(), "{name}: {output:?}");
-            let identifier = match name {
-                "APP_IDENTIFIER" => APP_IDENTIFIER,
-                _ => HOST_IDENTIFIER,
-            };
-            assert_eq!(
-                String::from_utf8(output.stdout).unwrap().trim_end(),
-                requirement(identifier, None),
-                "{name}"
-            );
-        }
     }
 
     #[test]

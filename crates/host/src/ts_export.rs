@@ -13,9 +13,9 @@ use ts_rs::{Config, TS};
 
 use crate::identity::HOST_NAME;
 use crate::protocol::{
-    CopyField, CopyFlags, CopyOk, ErrorBody, ErrorCode, Item, LinkState, MAX_ID, MAX_QUERY_CHARS,
-    MAX_SEARCH_ITEMS, MAX_SITE_ITEMS, Matching, MismatchReason, OkBody, OpenAppOk, Req, Request,
-    ResponseJson, SavedAddress, SearchOk, Site, SiteOk, StatusOk, WebScheme,
+    CLEAR_SECONDS, CopyField, CopyFlags, CopyOk, ErrorBody, ErrorCode, Item, LinkState, MAX_ID,
+    MAX_QUERY_CHARS, MAX_SEARCH_ITEMS, MAX_SITE_ITEMS, Matching, MismatchReason, OkBody, OpenAppOk,
+    Req, Request, ResponseJson, SavedAddress, SearchOk, Site, SiteOk, StatusOk, WebScheme,
 };
 
 const HEADER: &str = "\
@@ -55,11 +55,14 @@ fn render() -> String {
         out.push('\n');
     }
     // 확장이 손으로 따로 적던 상한과 호스트 이름도 같은 곳에서 만듭니다.
+    let (clear_min, clear_max) = (CLEAR_SECONDS.start(), CLEAR_SECONDS.end());
     out.push_str(&format!(
         "\n// prettier-ignore\nexport const MAX_ID = {MAX_ID};\n\
          // prettier-ignore\nexport const MAX_QUERY_CHARS = {MAX_QUERY_CHARS};\n\
          // prettier-ignore\nexport const MAX_SITE_ITEMS = {MAX_SITE_ITEMS};\n\
          // prettier-ignore\nexport const MAX_SEARCH_ITEMS = {MAX_SEARCH_ITEMS};\n\
+         // prettier-ignore\nexport const CLEAR_SECONDS_MIN = {clear_min};\n\
+         // prettier-ignore\nexport const CLEAR_SECONDS_MAX = {clear_max};\n\
          // prettier-ignore\nexport const HOST_NAME = \"{HOST_NAME}\";\n"
     ));
     out

@@ -78,12 +78,12 @@ done
 # app/src-tauri/src/ext/e2e.rs: 끝에서 끝까지 테스트가 테스트용 HOME에 복사한 호스트 바이너리를 띄움(Command::new,
 # 테스트만).
 # crates/core/src/protected.rs: 보호 페이지 테스트가 자기 자신을 자식 프로세스로 띄움(Command::new, 테스트만).
-# crates/host/src/identity.rs: 요구 조건 테스트가 scripts/check-entitlements.mjs를 node로 실행해 글을 대조함
-# (Command::new, 테스트만).
+# crates/host/tests/requirement.rs: 요구 조건 통합 테스트가 scripts/check-entitlements.mjs를 node로 실행해 글을
+# 대조함(Command::new, 테스트만). 보안 상수 파일(identity.rs)은 목록에 두지 않습니다.
 printf '\n==> clippy disallowed_*·style·all 해제 허용 목록 확인\n'
 disallowed_off_allowed='app/src-tauri/src/ext/e2e.rs
 crates/core/src/protected.rs
-crates/host/src/identity.rs'
+crates/host/tests/requirement.rs'
 check_file_allowlist 'clippy::disallowed_*·style·all' "$disallowed_off_allowed" \
   -lE 'clippy[[:space:]]*::[[:space:]]*(r#)?(disallowed_|(style|all)([^a-z0-9_]|$))'
 

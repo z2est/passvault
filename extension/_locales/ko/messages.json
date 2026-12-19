@@ -1,0 +1,6 @@
+{
+  "description": {
+    "message": "지금 보는 사이트의 PassVault 항목을 찾고, 아이디나 비밀번호 복사를 PassVault 앱에 요청합니다.",
+    "description": "Chrome 웹 스토어 요약과 chrome://extensions 설명. 132자 이하."
+  }
+}
