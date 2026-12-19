@@ -12,11 +12,11 @@
 Passwords, `.env` variables, credential files and notes in one encrypted vault.<br>
 No cloud, no account, no telemetry, no auto-update.
 
-[![CI](https://github.com/z2est/passvault-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/z2est/passvault-oss/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/z2est/passvault-releases?label=release&color=2ea44f)](https://github.com/z2est/passvault-releases/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/z2est/passvault-releases/total?color=2ea44f)](https://github.com/z2est/passvault-releases/releases)
+[![CI](https://github.com/z2est/passvault/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/z2est/passvault/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/z2est/passvault?label=release&color=2ea44f)](https://github.com/z2est/passvault/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/z2est/passvault/total?color=2ea44f)](https://github.com/z2est/passvault/releases)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
-[![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%2011%2B%20%C2%B7%20Apple%20Silicon-lightgrey?logo=apple)](https://github.com/z2est/passvault-releases/releases/latest)
+[![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%2011%2B%20%C2%B7%20Apple%20Silicon-lightgrey?logo=apple)](https://github.com/z2est/passvault/releases/latest)
 
 [![Rust](https://img.shields.io/badge/Rust-1.100-orange?logo=rust)](rust-toolchain.toml)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
@@ -30,7 +30,7 @@ No cloud, no account, no telemetry, no auto-update.
 [![OpenSSL: none](https://img.shields.io/badge/OpenSSL-none-success)](deny.toml)
 [![Crypto: RustCrypto](https://img.shields.io/badge/crypto-RustCrypto-informational)](https://github.com/RustCrypto)
 
-[**Download**](https://github.com/z2est/passvault-releases/releases/latest) ·
+[**Download**](https://github.com/z2est/passvault/releases/latest) ·
 [Features](#features) ·
 [Security design](#security-design) ·
 [Build from source](#build-from-source) ·
@@ -86,20 +86,40 @@ Add screenshots here, for example:
 
 ## Download
 
-Signed and notarized builds are published only on
-[**z2est/passvault-releases**](https://github.com/z2est/passvault-releases/releases/latest).
+Official builds are published only on this repository's
+[**Releases**](https://github.com/z2est/passvault/releases/latest), signed with a Developer ID and notarized by
+Apple. Do not install PassVault from anywhere else.
 
 - Requires an Apple Silicon Mac (M1 or later) with macOS 11 or later. There is no Intel build yet.
-- Before installing, check the checksum and the code-signing team. The release README has the full steps.
-
 - **Signing Team ID**: `6YQ436K769`
 
-```bash
-shasum -a 256 -c PassVault-<version>-arm64.dmg.sha256
-codesign --display --verbose=4 "/Volumes/PassVault <version>/PassVault.app" 2>&1 | grep -E '^(Authority|TeamIdentifier)='
-```
+**Install and verify**
 
-`TeamIdentifier` must match the Team ID above. A valid signature from another team is not PassVault.
+1. Download `PassVault-<version>-arm64.dmg` and the `.sha256` file with the same name into one folder. In Terminal,
+   from that folder, check the checksum. It must print `OK`.
+
+   ```bash
+   shasum -a 256 -c PassVault-0.2.1-arm64.dmg.sha256
+   ```
+
+2. Open the `.dmg`, and before dragging anything, check the signing team. It must print `TeamIdentifier=6YQ436K769`.
+   A valid signature from another team is not PassVault.
+
+   ```bash
+   codesign -dv "/Volumes/PassVault 0.2.1/PassVault.app" 2>&1 | grep TeamIdentifier
+   ```
+
+3. Drag PassVault to Applications, eject the `.dmg`, and check Gatekeeper. It must print `accepted` and
+   `source=Notarized Developer ID`.
+
+   ```bash
+   spctl --assess --type execute --verbose=4 /Applications/PassVault.app
+   ```
+
+4. Open PassVault from the Applications folder.
+
+If any check fails, or macOS says the app is from an "unidentified developer" or "is damaged and can't be opened",
+do not open it. Delete the file.
 
 ## Security design
 
@@ -207,9 +227,9 @@ The extension host depends on none of the vault crates. `scripts/check.sh` enfor
 
 | Platform | Status |
 |---|---|
-| macOS desktop (Apple Silicon) | **Released** ([latest](https://github.com/z2est/passvault-releases/releases/latest)) |
+| macOS desktop (Apple Silicon) | **Released** ([latest](https://github.com/z2est/passvault/releases/latest)) |
 | Windows desktop | Planned |
-| Chrome extension | Planned (copy for the current site through the desktop app; the app side ships in 0.2.0, off by default) |
+| Chrome extension | Planned for the Chrome Web Store (copy for the current site through the desktop app; the app side has shipped since 0.2.0, off by default) |
 | Wi-Fi sync between devices | Planned (QR pairing, Noise channel) |
 | iOS | Planned |
 | Android | Planned |

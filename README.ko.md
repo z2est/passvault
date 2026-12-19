@@ -12,11 +12,11 @@
 비밀번호, `.env` 환경변수, 자격증명 파일, 메모를 암호화한 볼트 하나에 둡니다.<br>
 클라우드, 계정, 원격 수집, 자동 업데이트가 없습니다.
 
-[![CI](https://github.com/z2est/passvault-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/z2est/passvault-oss/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/z2est/passvault-releases?label=release&color=2ea44f)](https://github.com/z2est/passvault-releases/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/z2est/passvault-releases/total?color=2ea44f)](https://github.com/z2est/passvault-releases/releases)
+[![CI](https://github.com/z2est/passvault/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/z2est/passvault/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/z2est/passvault?label=release&color=2ea44f)](https://github.com/z2est/passvault/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/z2est/passvault/total?color=2ea44f)](https://github.com/z2est/passvault/releases)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#라이선스)
-[![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%2011%2B%20%C2%B7%20Apple%20Silicon-lightgrey?logo=apple)](https://github.com/z2est/passvault-releases/releases/latest)
+[![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%2011%2B%20%C2%B7%20Apple%20Silicon-lightgrey?logo=apple)](https://github.com/z2est/passvault/releases/latest)
 
 [![Rust](https://img.shields.io/badge/Rust-1.100-orange?logo=rust)](rust-toolchain.toml)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
@@ -30,7 +30,7 @@
 [![OpenSSL: none](https://img.shields.io/badge/OpenSSL-none-success)](deny.toml)
 [![Crypto: RustCrypto](https://img.shields.io/badge/crypto-RustCrypto-informational)](https://github.com/RustCrypto)
 
-[**다운로드**](https://github.com/z2est/passvault-releases/releases/latest) ·
+[**다운로드**](https://github.com/z2est/passvault/releases/latest) ·
 [기능](#기능) ·
 [보안 설계](#보안-설계) ·
 [소스에서 빌드](#소스에서-빌드) ·
@@ -85,19 +85,39 @@
 
 ## 다운로드
 
-서명과 공증을 거친 배포 파일은 [**z2est/passvault-releases**](https://github.com/z2est/passvault-releases/releases/latest)
-한 곳에만 올립니다.
+공식 배포 위치는 이 저장소의 [**Releases**](https://github.com/z2est/passvault/releases/latest)입니다. Developer ID로
+서명하고 Apple 공증을 거친 파일만 올립니다. 다른 곳에서 받은 PassVault는 설치하지 않습니다.
 
 - Apple Silicon Mac(M1 이후), macOS 11 이상이 필요합니다. Intel Mac용은 아직 없습니다.
-- 설치하기 전에 체크섬과 서명 팀을 확인합니다. 자세한 순서는 배포 저장소 README에 있습니다.
 - **서명 팀 ID**: `6YQ436K769`
 
-```bash
-shasum -a 256 -c PassVault-<버전>-arm64.dmg.sha256
-codesign --display --verbose=4 "/Volumes/PassVault <버전>/PassVault.app" 2>&1 | grep -E '^(Authority|TeamIdentifier)='
-```
+**설치와 확인**
 
-`TeamIdentifier`가 위 팀 ID와 같아야 합니다. 다른 팀의 유효한 서명은 PassVault가 아닙니다.
+1. `PassVault-<버전>-arm64.dmg`와 같은 이름의 `.sha256` 파일을 한 폴더에 받습니다. 터미널에서 그 폴더로 가서
+   체크섬을 확인합니다. `OK`가 나와야 합니다.
+
+   ```bash
+   shasum -a 256 -c PassVault-0.2.1-arm64.dmg.sha256
+   ```
+
+2. `.dmg`를 열고, 끌어다 놓기 전에 서명 팀을 확인합니다. `TeamIdentifier=6YQ436K769`가 나와야 합니다. 다른 팀의
+   유효한 서명은 PassVault가 아닙니다.
+
+   ```bash
+   codesign -dv "/Volumes/PassVault 0.2.1/PassVault.app" 2>&1 | grep TeamIdentifier
+   ```
+
+3. PassVault를 Applications로 끌어다 놓고 `.dmg`를 꺼낸 뒤 Gatekeeper를 확인합니다. `accepted`와
+   `source=Notarized Developer ID`가 나와야 합니다.
+
+   ```bash
+   spctl --assess --type execute --verbose=4 /Applications/PassVault.app
+   ```
+
+4. 응용 프로그램 폴더에서 PassVault를 엽니다.
+
+확인이 하나라도 맞지 않거나, macOS가 "확인되지 않은 개발자" 또는 "손상되었기 때문에 열 수 없습니다"라고 하면 열지
+않습니다. 파일을 지웁니다.
 
 ## 보안 설계
 
@@ -202,9 +222,9 @@ scripts/build-macos.sh
 
 | 플랫폼 | 상태 |
 |---|---|
-| macOS 데스크톱(Apple Silicon) | **배포됨**([최신 버전](https://github.com/z2est/passvault-releases/releases/latest)) |
+| macOS 데스크톱(Apple Silicon) | **배포됨**([최신 버전](https://github.com/z2est/passvault/releases/latest)) |
 | Windows 데스크톱 | 예정 |
-| 크롬 확장 | 예정(지금 사이트의 비밀번호를 데스크톱 앱을 거쳐 복사. 앱 쪽 기능은 0.2.0에 들어 있고 기본은 꺼짐) |
+| 크롬 확장 | 크롬 웹 스토어 등록 예정(지금 사이트의 비밀번호를 데스크톱 앱을 거쳐 복사. 앱 쪽 기능은 0.2.0부터 들어 있고 기본은 꺼짐) |
 | 기기 간 와이파이 동기화 | 예정(QR 페어링, Noise 채널) |
 | iOS | 예정 |
 | Android | 예정 |
