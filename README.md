@@ -31,6 +31,7 @@ No cloud, no account, no telemetry, no auto-update.
 [![Crypto: RustCrypto](https://img.shields.io/badge/crypto-RustCrypto-informational)](https://github.com/RustCrypto)
 
 [**Download**](https://github.com/z2est/passvault/releases/latest) ·
+[Website](https://passvault.dev) ·
 [Features](#features) ·
 [Security design](#security-design) ·
 [Build from source](#build-from-source) ·
@@ -88,7 +89,8 @@ Add screenshots here, for example:
 
 Official builds are published only on this repository's
 [**Releases**](https://github.com/z2est/passvault/releases/latest), signed with a Developer ID and notarized by
-Apple. Do not install PassVault from anywhere else.
+Apple. Do not install PassVault from anywhere else. The official website is
+[passvault.dev](https://passvault.dev).
 
 - Requires an Apple Silicon Mac (M1 or later) with macOS 11 or later. There is no Intel build yet.
 - **Signing Team ID**: `6YQ436K769`

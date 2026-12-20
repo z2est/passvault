@@ -31,6 +31,7 @@
 [![Crypto: RustCrypto](https://img.shields.io/badge/crypto-RustCrypto-informational)](https://github.com/RustCrypto)
 
 [**다운로드**](https://github.com/z2est/passvault/releases/latest) ·
+[웹사이트](https://passvault.dev) ·
 [기능](#기능) ·
 [보안 설계](#보안-설계) ·
 [소스에서 빌드](#소스에서-빌드) ·
@@ -86,7 +87,8 @@
 ## 다운로드
 
 공식 배포 위치는 이 저장소의 [**Releases**](https://github.com/z2est/passvault/releases/latest)입니다. Developer ID로
-서명하고 Apple 공증을 거친 파일만 올립니다. 다른 곳에서 받은 PassVault는 설치하지 않습니다.
+서명하고 Apple 공증을 거친 파일만 올립니다. 다른 곳에서 받은 PassVault는 설치하지 않습니다. 공식 웹사이트는
+[passvault.dev](https://passvault.dev)입니다.
 
 - Apple Silicon Mac(M1 이후), macOS 11 이상이 필요합니다. Intel Mac용은 아직 없습니다.
 - **서명 팀 ID**: `6YQ436K769`
