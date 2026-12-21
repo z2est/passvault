@@ -17,6 +17,7 @@ No cloud, no account, no telemetry, no auto-update.
 [![Downloads](https://img.shields.io/github/downloads/z2est/passvault/total?color=2ea44f)](https://github.com/z2est/passvault/releases)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 [![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%2011%2B%20%C2%B7%20Apple%20Silicon-lightgrey?logo=apple)](https://github.com/z2est/passvault/releases/latest)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/lnilkcdnhbmhbihemmlijccnlakglljd?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white&color=4285F4)](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd)
 
 [![Rust](https://img.shields.io/badge/Rust-1.100-orange?logo=rust)](rust-toolchain.toml)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
@@ -31,6 +32,7 @@ No cloud, no account, no telemetry, no auto-update.
 [![Crypto: RustCrypto](https://img.shields.io/badge/crypto-RustCrypto-informational)](https://github.com/RustCrypto)
 
 [**Download**](https://github.com/z2est/passvault/releases/latest) ·
+[Chrome extension](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd) ·
 [Website](https://passvault.dev) ·
 [Features](#features) ·
 [Security design](#security-design) ·
@@ -87,9 +89,9 @@ Add screenshots here, for example:
 
 ## Download
 
-Official builds are published only on this repository's
+Official builds of the macOS app are published only on this repository's
 [**Releases**](https://github.com/z2est/passvault/releases/latest), signed with a Developer ID and notarized by
-Apple. Do not install PassVault from anywhere else. The official website is
+Apple. Do not install the app from anywhere else. The official website is
 [passvault.dev](https://passvault.dev).
 
 - Requires an Apple Silicon Mac (M1 or later) with macOS 11 or later. There is no Intel build yet.
@@ -122,6 +124,17 @@ Apple. Do not install PassVault from anywhere else. The official website is
 
 If any check fails, or macOS says the app is from an "unidentified developer" or "is damaged and can't be opened",
 do not open it. Delete the file.
+
+**Chrome extension**
+
+Install it from the [**Chrome Web Store**](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd).
+It finds the logins saved for the current site and asks the desktop app to copy them. It never receives passwords.
+
+1. Install PassVault 0.2.1 or later on the same Mac, and unlock it.
+2. In PassVault, open **Settings → Browser extension** and turn on **Connect browser extension**. It is off by default.
+3. Click the PassVault icon in the Chrome toolbar.
+
+Chrome updates the extension on its own. The desktop app still never updates itself.
 
 ## Security design
 
@@ -231,7 +244,7 @@ The extension host depends on none of the vault crates. `scripts/check.sh` enfor
 |---|---|
 | macOS desktop (Apple Silicon) | **Released** ([latest](https://github.com/z2est/passvault/releases/latest)) |
 | Windows desktop | Planned |
-| Chrome extension | Planned for the Chrome Web Store (copy for the current site through the desktop app; the app side has shipped since 0.2.0, off by default) |
+| Chrome extension | **Released** ([Chrome Web Store](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd); needs the macOS app 0.2.1 or later) |
 | Wi-Fi sync between devices | Planned (QR pairing, Noise channel) |
 | iOS | Planned |
 | Android | Planned |

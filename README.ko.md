@@ -17,6 +17,7 @@
 [![Downloads](https://img.shields.io/github/downloads/z2est/passvault/total?color=2ea44f)](https://github.com/z2est/passvault/releases)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#라이선스)
 [![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%2011%2B%20%C2%B7%20Apple%20Silicon-lightgrey?logo=apple)](https://github.com/z2est/passvault/releases/latest)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/lnilkcdnhbmhbihemmlijccnlakglljd?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white&color=4285F4)](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd)
 
 [![Rust](https://img.shields.io/badge/Rust-1.100-orange?logo=rust)](rust-toolchain.toml)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
@@ -31,6 +32,7 @@
 [![Crypto: RustCrypto](https://img.shields.io/badge/crypto-RustCrypto-informational)](https://github.com/RustCrypto)
 
 [**다운로드**](https://github.com/z2est/passvault/releases/latest) ·
+[크롬 확장](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd) ·
 [웹사이트](https://passvault.dev) ·
 [기능](#기능) ·
 [보안 설계](#보안-설계) ·
@@ -86,8 +88,8 @@
 
 ## 다운로드
 
-공식 배포 위치는 이 저장소의 [**Releases**](https://github.com/z2est/passvault/releases/latest)입니다. Developer ID로
-서명하고 Apple 공증을 거친 파일만 올립니다. 다른 곳에서 받은 PassVault는 설치하지 않습니다. 공식 웹사이트는
+macOS 앱의 공식 배포 위치는 이 저장소의 [**Releases**](https://github.com/z2est/passvault/releases/latest)입니다.
+Developer ID로 서명하고 Apple 공증을 거친 파일만 올립니다. 다른 곳에서 받은 앱은 설치하지 않습니다. 공식 웹사이트는
 [passvault.dev](https://passvault.dev)입니다.
 
 - Apple Silicon Mac(M1 이후), macOS 11 이상이 필요합니다. Intel Mac용은 아직 없습니다.
@@ -120,6 +122,17 @@
 
 확인이 하나라도 맞지 않거나, macOS가 "확인되지 않은 개발자" 또는 "손상되었기 때문에 열 수 없습니다"라고 하면 열지
 않습니다. 파일을 지웁니다.
+
+**크롬 확장**
+
+[**크롬 웹 스토어**](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd)에서 설치합니다.
+지금 사이트로 저장한 로그인 항목을 찾아 데스크톱 앱에 복사를 요청합니다. 확장은 비밀번호를 받지 않습니다.
+
+1. 같은 Mac에 PassVault 0.2.1 이상을 설치하고 볼트를 엽니다.
+2. PassVault의 **설정 → 브라우저 확장**에서 **브라우저 확장 연결**을 켭니다. 기본은 꺼져 있습니다.
+3. Chrome 툴바의 PassVault 아이콘을 누릅니다.
+
+확장은 Chrome이 자동으로 업데이트합니다. 데스크톱 앱은 스스로 업데이트하지 않습니다.
 
 ## 보안 설계
 
@@ -226,7 +239,7 @@ scripts/build-macos.sh
 |---|---|
 | macOS 데스크톱(Apple Silicon) | **배포됨**([최신 버전](https://github.com/z2est/passvault/releases/latest)) |
 | Windows 데스크톱 | 예정 |
-| 크롬 확장 | 크롬 웹 스토어 등록 예정(지금 사이트의 비밀번호를 데스크톱 앱을 거쳐 복사. 앱 쪽 기능은 0.2.0부터 들어 있고 기본은 꺼짐) |
+| 크롬 확장 | **배포됨**([크롬 웹 스토어](https://chromewebstore.google.com/detail/passvault/lnilkcdnhbmhbihemmlijccnlakglljd), macOS 앱 0.2.1 이상 필요) |
 | 기기 간 와이파이 동기화 | 예정(QR 페어링, Noise 채널) |
 | iOS | 예정 |
 | Android | 예정 |
